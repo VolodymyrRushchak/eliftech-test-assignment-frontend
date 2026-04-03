@@ -1,6 +1,7 @@
 :root {
   --background: #edddd4;
   --foreground: #c44536;
+  --secondary: #ed663d;
 
   --text-primary: #fff5b2;
   --text-secondary: #283d3b;
@@ -14,6 +15,7 @@
   :root {
     --background: #122c34;
     --foreground: #224870;
+    --secondary: #316aa4;
 
     --text-primary: #44cfcb;
     --text-secondary: #4ea5d9;
@@ -68,6 +70,13 @@ button {
 
 button:hover {
   background-color: var(--button-primary-hover);
+}
+
+.error {
+  color: red;
+  background-color: var(--background);
+  padding: 5px;
+  border-radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {

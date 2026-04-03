@@ -1,0 +1,12 @@
+.shop {
+  background-color: var(--foreground);
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.shop:hover {
+  background-color: rgb(from var(--foreground) calc(r*0.8) calc(g*0.8) calc(b*0.8));
+}

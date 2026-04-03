@@ -1,0 +1,32 @@
+.page {
+  display: flex;
+  flex: 1;
+  
+}
+
+.products {
+  flex: 1;
+}
+
+.shops  {
+  width: 300px;
+  background-color: var(--secondary);
+  padding: 10px;
+} 
+
+.shopsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 10px;
+}
+
+.selectShopMessage {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 15px;
+  background-color: rgba(0,0,0,0.15);
+  color: var(--text-secondary);
+
+} 
