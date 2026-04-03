@@ -62,7 +62,7 @@ button {
   background-color: var(--button-primary);
   color: var(--text-primary);
   padding: 8px;
-  border: none;
+  border: 1px solid black;
   border-radius: 10px;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -70,6 +70,17 @@ button {
 
 button:hover {
   background-color: var(--button-primary-hover);
+}
+
+input {
+  height: 1.5rem;
+  padding-inline: 5px;
+  border-radius: 5px;
+  border: 1px solid black;
+}
+
+input:focus {
+  outline: 2px solid var(--secondary);
 }
 
 .error {

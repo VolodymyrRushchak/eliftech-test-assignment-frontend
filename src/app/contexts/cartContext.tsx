@@ -1,10 +1,16 @@
 "use client";
-import { createContext, useState } from "react";
+import { createContext, Dispatch, SetStateAction, useState } from "react";
+import { Product } from "../types/product";
 
-export const CartContext = createContext({});
+export interface CartItem {
+  product: Product
+  count: number;
+};
+
+export const CartContext = createContext<null | {cart: CartItem[], setCart: Dispatch<SetStateAction<CartItem[]>>}>(null);
 
 export default function CartProvider({ children }: { children: React.ReactNode }) {
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState<CartItem[]>([]);
   return (
     <CartContext.Provider value={{ cart, setCart }}>
       {children}

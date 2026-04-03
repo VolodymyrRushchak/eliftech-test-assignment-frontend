@@ -12,6 +12,7 @@
   width: 300px;
   background-color: var(--secondary);
   padding: 10px;
+  border-right: 1px solid black;
 } 
 
 .shopsList {

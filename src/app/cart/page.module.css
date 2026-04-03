@@ -1,3 +1,86 @@
-.cart {
+.cartContainer {
     flex: 1;
+    display: flex;
+    align-items:start;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.customerDetails {
+    background-color: var(--foreground);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    width: 400px;
+    height: 330px;
+    box-shadow: 0 0 3px 1px rgb(0,0,0,0.2);
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.cart {
+    background-color: var(--foreground);
+    padding: 20px;
+    border-radius: 12px;
+    height: 330px;
+    width: 400px;
+    box-shadow: 0 0 3px 1px rgb(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cartItems {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: 100%;
+    flex: 1;
+}
+
+.cartItem {
+    background-color: var(--secondary);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-right: 5px;
+    border-radius: 10px;
+    padding: 10px 5px;
+    position: relative;
+}
+
+.cartItem img {
+    width: 150px;
+    min-width: 150px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cartItemDetails {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.removeItemButton {
+    position: absolute;
+    right: 5px;
+    top: 7px;
+    cursor: pointer;
+    color: var(--text-secondary)
 }

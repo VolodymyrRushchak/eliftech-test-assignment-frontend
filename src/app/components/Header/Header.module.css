@@ -4,4 +4,29 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+}
+
+.cartIcon {
+    width: 28px;
+    height: 28px;
+}
+
+.cartButton {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    right: 20px;
+    cursor: pointer;
+}
+
+.cartItemsCount {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 0.75rem;
+    padding-inline: 5px;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    transform: translateX(40%);
 }
