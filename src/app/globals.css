@@ -1,0 +1,77 @@
+:root {
+  --background: #edddd4;
+  --foreground: #c44536;
+
+  --text-primary: #fff5b2;
+  --text-secondary: #283d3b;
+
+  --button-primary: #772e25;
+  --button-primary-hover: #a2493d;
+  --button-secondary-hover: #f2f2f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #122c34;
+    --foreground: #224870;
+
+    --text-primary: #44cfcb;
+    --text-secondary: #4ea5d9;
+
+    --button-primary: #356395;
+    --button-primary-hover: #437bb7;
+    --button-secondary-hover: #1a1a1a;
+  }
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  background: var(--background);
+  font-family: var(--font-geist-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background-color: var(--button-primary);
+  color: var(--text-primary);
+  padding: 8px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--button-primary-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,20 @@
+.footer {
+    background-color: var(--foreground);
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 20px;
+}
+
+.socialsContainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.socials {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
