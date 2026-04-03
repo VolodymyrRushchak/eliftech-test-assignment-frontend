@@ -1,0 +1,10 @@
+.productsContainer {
+    height: 100%;
+    padding: 20px;
+}
+
+.productsList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}

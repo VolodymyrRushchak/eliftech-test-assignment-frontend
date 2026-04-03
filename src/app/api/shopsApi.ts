@@ -1,9 +1,11 @@
-const baseUrl = process.env.BACKEND_URL + '/shops';
+import { getRequest } from "./utils";
+
+const baseUrl = process.env.NEXT_PUBLIC_BACKEND_URL + '/shops';
 
 export async function getShops() {
-    const response = await fetch(baseUrl);
-    const data = await response.json();
-    const ok = response.ok;
-    if (ok) return { ok, data };
-    return { ok, error: data.message };
+    return await getRequest(baseUrl);
+}
+
+export async function getShopProducts(shopId: string) {
+    return await getRequest(`${baseUrl}/${shopId}/products`);
 }

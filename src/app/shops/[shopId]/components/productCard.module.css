@@ -1,0 +1,23 @@
+.productPicture {
+    width: 270px;
+    height: 200px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    object-fit:cover;
+}
+
+.productCard {
+    background-color: var(--foreground);
+    display: flex;
+    flex-direction: column;
+    border-radius: 15px;
+    gap: 5px;
+    padding-bottom: 5px;
+}
+
+.priceAndAddToCart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 10px;
+}
