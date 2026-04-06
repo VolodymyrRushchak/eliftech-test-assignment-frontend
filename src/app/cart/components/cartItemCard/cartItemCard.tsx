@@ -1,10 +1,11 @@
 import { ChangeEvent, useContext, useState } from "react";
-import { CartContext, CartItem } from "../contexts/cartContext";
-import styles from "./page.module.css";
+import { CartContext, CartItem } from "../../../contexts/cartContext";
+import styles from "./cartItemCard.module.css";
 
 function CartItemCard({ cartItem }: { cartItem: CartItem }) {
   const cartContext = useContext(CartContext);
-  if (!cartContext) throw new Error("CartItemCard must be used inside CartProvider");
+  if (!cartContext)
+    throw new Error("CartItemCard must be used inside CartProvider");
   const { cart, setCart } = cartContext;
 
   const removeItem = (cartItem: CartItem) => {

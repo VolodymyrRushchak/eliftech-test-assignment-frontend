@@ -1,0 +1,14 @@
+.shops  {
+  width: 300px;
+  background-color: var(--secondary);
+  padding: 10px;
+  border-right: 1px solid black;
+} 
+
+.shopsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+  padding: 10px;
+}

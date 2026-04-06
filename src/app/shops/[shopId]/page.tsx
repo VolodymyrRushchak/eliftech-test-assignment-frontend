@@ -3,7 +3,7 @@ import { useParams } from "next/navigation";
 import styles from "./page.module.css";
 import { useEffect, useState } from "react";
 import { getShopProducts } from "@/app/api/shopsApi";
-import ProductCard from "./components/productCard";
+import ProductCard from "./components/productCard/productCard";
 import { Product } from "@/app/types/product";
 import SpinningWheel from "@/app/components/spinningWheel/spinningWheel";
 

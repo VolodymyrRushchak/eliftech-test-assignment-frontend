@@ -3,7 +3,7 @@ import { ChangeEvent, useContext, useState } from "react";
 import styles from "./page.module.css";
 import { CartContext, CartItem } from "../contexts/cartContext";
 import Link from "next/link";
-import CartItemCard from "./cartItemCard";
+import CartItemCard from "./components/cartItemCard/cartItemCard";
 import { createOrder } from "../api/orderApi";
 
 function Page() {
@@ -36,14 +36,14 @@ function Page() {
         return { product: item.product._id, count: item.count };
       }),
     };
-    createOrder(order).
-      then((res) => {
+    createOrder(order)
+      .then((res) => {
         if (!res.ok) throw new Error(res.error);
         setCart([]);
         setSuccess(true);
-      }).
-      catch((err) => setError(err.message)).
-      finally(() => setSubmitting(false));
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setSubmitting(false));
   };
 
   const getTotal = () => {
@@ -53,19 +53,20 @@ function Page() {
     );
   };
 
-  if (success) return (
-    <main className={styles.cartContainer}>
-      <div
-        className={styles.customerDetails}
-        style={{ height: "fit-content" }}
-      >
-        <p style={{ textAlign: "center" }}>Your order is placed 🎉</p>
-        <Link href="/shops">
-          <button style={{ width: "100%" }}>Continue shopping?</button>
-        </Link>
-      </div>
-    </main>
-  );
+  if (success)
+    return (
+      <main className={styles.cartContainer}>
+        <div
+          className={styles.customerDetails}
+          style={{ height: "fit-content" }}
+        >
+          <p style={{ textAlign: "center" }}>Your order is placed 🎉</p>
+          <Link href="/shops">
+            <button style={{ width: "100%" }}>Continue shopping?</button>
+          </Link>
+        </div>
+      </main>
+    );
 
   if (!cart.length)
     return (
@@ -162,7 +163,7 @@ function Page() {
             Submit
           </button>
         </div>
-        { error && <span className="error">{error}</span> }
+        {error && <span className="error">{error}</span>}
       </div>
     </main>
   );
