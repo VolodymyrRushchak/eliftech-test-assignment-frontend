@@ -1,9 +1,14 @@
 .shops  {
-  width: 300px;
   background-color: var(--secondary);
-  padding: 10px;
   border-right: 1px solid black;
 } 
+
+.shopsContent {
+  position: sticky;
+  top: 40px;
+  padding: 10px;
+  width: 300px;
+}
 
 .shopsList {
   display: flex;
@@ -11,4 +16,47 @@
   gap: 10px;
   margin-top: 2px;
   padding: 10px;
+}
+
+.toggleShopsList {
+  visibility: hidden;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .toggleShopsList {
+    visibility:visible;
+  }
+
+  .shopsContent {
+    position: static;
+  }
+
+  .shops {
+    max-width: 0;
+    height: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    position: fixed;
+    z-index: 3;
+    transition: max-width 0.3s ease;
+  }
+
+  .shops.open {
+    max-width: 300px;
+  }
+
+  .backdrop {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background-color: rgba(0,0,0,0.2);
+  }
+
 }

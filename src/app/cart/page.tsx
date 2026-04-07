@@ -31,7 +31,10 @@ function Page() {
     setSubmitting(true);
     setError("");
     const order = {
-      ...customerDetails,
+      name: customerDetails.name.trim(),
+      email: customerDetails.email.trim(),
+      phone: customerDetails.phone.trim(),
+      address: customerDetails.address.trim(),
       products: cart.map((item) => {
         return { product: item.product._id, count: item.count };
       }),
