@@ -1,7 +1,7 @@
 .cartItem {
     background-color: var(--secondary);
     display: flex;
-    gap: 10px;
+    gap: 5px;
     align-items: center;
     margin-right: 5px;
     border-radius: 10px;
@@ -10,9 +10,8 @@
 }
 
 .cartItem img {
-    width: 150px;
-    min-width: 150px;
-    height: 100px;
+    width: 45%;
+    aspect-ratio: 1.5;
     object-fit: cover;
     border-radius: 10px;
 }
@@ -33,4 +32,12 @@
     top: 7px;
     cursor: pointer;
     color: var(--text-secondary)
+}
+
+.cartItemNameAndPrice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    max-width: 100%;
 }

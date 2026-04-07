@@ -1,16 +1,22 @@
 "use client";
-import { ChangeEvent, useContext, useState } from "react";
+import { ChangeEvent, useState } from "react";
 import styles from "./page.module.css";
-import { CartContext, CartItem } from "../contexts/cartContext";
-import Link from "next/link";
+import { useCartContext } from "../contexts/cartContext";
 import CartItemCard from "./components/cartItemCard/cartItemCard";
 import { createOrder } from "../api/orderApi";
+import MessageDisplay from "./components/messageDisplay/messageDisplay";
+import CustomerDetails from "./components/customerDetails/customerDetails";
+
+export interface CustomerInfo {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+}
 
 function Page() {
-  const cartContext = useContext(CartContext);
-  if (!cartContext) throw new Error("Cart must be used inside CartProvider");
-  const { cart, setCart } = cartContext;
-  const [customerDetails, setCustomerDetails] = useState({
+  const { cart, setCart } = useCartContext();
+  const [customerDetails, setCustomerDetails] = useState<CustomerInfo>({
     name: "",
     email: "",
     phone: "",
@@ -53,98 +59,32 @@ function Page() {
     return cart.reduce(
       (total, item) => total + item.product.price * item.count,
       0,
-    );
+    ).toFixed(2);
   };
 
   if (success)
     return (
-      <main className={styles.cartContainer}>
-        <div
-          className={styles.customerDetails}
-          style={{ height: "fit-content" }}
-        >
-          <p style={{ textAlign: "center" }}>Your order is placed 🎉</p>
-          <Link href="/shops">
-            <button style={{ width: "100%" }}>Continue shopping?</button>
-          </Link>
-        </div>
-      </main>
+      <MessageDisplay
+        message="Your order is placed 🎉"
+        buttonTitle="Continue shopping?"
+      />
     );
 
   if (!cart.length)
     return (
-      <main className={styles.cartContainer}>
-        <div
-          className={styles.customerDetails}
-          style={{ height: "fit-content" }}
-        >
-          <p style={{ textAlign: "center" }}>Your cart is empty.</p>
-          <Link href="/shops">
-            <button style={{ width: "100%" }}>Go shopping 👜</button>
-          </Link>
-        </div>
-      </main>
+      <MessageDisplay
+        message="Your cart is empty."
+        buttonTitle="Go shopping 👜"
+      />
     );
 
   return (
     <main className={styles.cartContainer}>
-      <form
-        className={styles.customerDetails}
-        id="customer-details"
-        onSubmit={placeAnOrder}
-      >
-        <div className={styles.inputGroup}>
-          <label htmlFor="name">Your name:</label>
-          <input
-            value={customerDetails.name}
-            onChange={handleDetailsChange}
-            name="name"
-            id="name"
-            required
-            minLength={2}
-            maxLength={50}
-            placeholder="John Doe"
-          />
-        </div>
-        <div className={styles.inputGroup}>
-          <label htmlFor="email">Your email:</label>
-          <input
-            value={customerDetails.email}
-            onChange={handleDetailsChange}
-            type="email"
-            name="email"
-            id="email"
-            required
-            placeholder="example@email.com"
-          />
-        </div>
-        <div className={styles.inputGroup}>
-          <label htmlFor="phone">Your phone:</label>
-          <input
-            value={customerDetails.phone}
-            onChange={handleDetailsChange}
-            type="tel"
-            name="phone"
-            id="phone"
-            placeholder="123-456-7890"
-            required
-            pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}"
-            title="Please enter a phone number in the format: 123-456-7890"
-          />
-        </div>
-        <div className={styles.inputGroup}>
-          <label htmlFor="address">Your address:</label>
-          <input
-            value={customerDetails.address}
-            onChange={handleDetailsChange}
-            name="address"
-            id="address"
-            required
-            minLength={2}
-            placeholder="Wall Street 3"
-          />
-        </div>
-      </form>
+      <CustomerDetails
+        placeAnOrder={placeAnOrder}
+        customerDetails={customerDetails}
+        handleDetailsChange={handleDetailsChange}
+      />
 
       <div className={styles.cart}>
         <div className={styles.cartItems}>
@@ -152,15 +92,7 @@ function Page() {
             <CartItemCard cartItem={cartItem} key={cartItem.product._id} />
           ))}
         </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            paddingTop: "5px",
-            borderTop: "1px solid black",
-          }}
-        >
+        <div className={styles.orderSummary}>
           <span>Total price: ${getTotal()}</span>
           <button disabled={submitting} type="submit" form="customer-details">
             Submit

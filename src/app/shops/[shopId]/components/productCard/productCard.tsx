@@ -1,13 +1,9 @@
 import { Product } from "@/app/types/product";
 import styles from "./productCard.module.css";
-import { useContext } from "react";
-import { CartContext } from "@/app/contexts/cartContext";
+import { useCartContext } from "@/app/contexts/cartContext";
 
 function ProductCard({ product }: { product: Product }) {
-  const cartContext = useContext(CartContext);
-  if (!cartContext)
-    throw new Error("ProductCard must be used inside CartProvider");
-  const { cart, setCart } = cartContext;
+  const { cart, setCart } = useCartContext();
 
   const addToCart = () => {
     setCart([...cart, { product: product, count: 1 }]);

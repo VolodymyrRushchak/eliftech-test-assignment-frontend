@@ -1,12 +1,9 @@
-import { ChangeEvent, useContext, useState } from "react";
-import { CartContext, CartItem } from "../../../contexts/cartContext";
+import { ChangeEvent } from "react";
+import { CartItem, useCartContext } from "../../../contexts/cartContext";
 import styles from "./cartItemCard.module.css";
 
 function CartItemCard({ cartItem }: { cartItem: CartItem }) {
-  const cartContext = useContext(CartContext);
-  if (!cartContext)
-    throw new Error("CartItemCard must be used inside CartProvider");
-  const { cart, setCart } = cartContext;
+  const { cart, setCart } = useCartContext();
 
   const removeItem = (cartItem: CartItem) => {
     setCart(cart.filter((item) => item !== cartItem));
@@ -25,13 +22,7 @@ function CartItemCard({ cartItem }: { cartItem: CartItem }) {
     <div className={styles.cartItem}>
       <img src={cartItem.product.picture} alt="Product's picture" />
       <div className={styles.cartItemDetails}>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
+        <div className={styles.cartItemNameAndPrice}>
           <span>
             <b>{cartItem.product.name}</b>
           </span>
