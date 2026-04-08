@@ -6,6 +6,7 @@
     justify-content: space-between;
     padding-inline: 20px;
     margin-top: auto;
+    border-top: 1px solid rgba(0,0,0,0.3);
 }
 
 .socialsContainer {

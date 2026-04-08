@@ -1,6 +1,8 @@
 .productsContainer {
     height: 100%;
-    padding: 20px;
+    padding-top: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .productsList {
@@ -8,6 +10,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 20px;
+    padding: 20px;
 }
 
 @media (max-width: 920px) {

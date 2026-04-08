@@ -6,3 +6,7 @@ export interface Product {
     category: string;
     picture?: string;
 }
+
+export interface ProductsFilterOptions {
+    categories: string[];
+}

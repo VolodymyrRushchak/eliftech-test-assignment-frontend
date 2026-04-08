@@ -10,6 +10,8 @@
     animation-iteration-count: infinite;
     animation-timing-function: linear;
     animation-duration: 3s;
+    align-self: center;
+    margin-block: auto;
 }
 
 @keyframes Rotation {

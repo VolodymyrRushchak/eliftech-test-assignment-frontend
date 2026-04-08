@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 function ShopsList() {
   const [shops, setShops] = useState<Shop[]>([]);
   const [error, setError] = useState("");
-  const [showShops, setShowShops] = useState(true);
+  const [showShops, setShowShops] = useState(false);
 
   useEffect(() => {
     getShops()

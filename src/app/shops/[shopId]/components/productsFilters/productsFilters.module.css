@@ -1,0 +1,20 @@
+.mainContainer {
+    background-color: var(--foreground);
+    border-bottom: 1px solid black;
+    padding: 5px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    row-gap: 5px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--secondary);
+    padding-bottom: 5px;
+}
+
+.category {
+    display: flex;
+    align-items: center;
+}

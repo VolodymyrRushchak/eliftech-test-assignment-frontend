@@ -83,6 +83,10 @@ input:focus {
   outline: 2px solid var(--secondary);
 }
 
+input[type="checkbox"]:focus {
+  outline: none;
+}
+
 .error {
   color: red;
   background-color: var(--background);
