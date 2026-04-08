@@ -4,7 +4,11 @@ import styles from "./page.module.css";
 import { useEffect, useState } from "react";
 import { getShopProducts } from "@/app/api/shopsApi";
 import ProductCard from "./components/productCard/productCard";
-import { Product, ProductsFilterOptions } from "@/app/types/product";
+import {
+  Product,
+  ProductsFilterOptions,
+  ProductsSorting,
+} from "@/app/types/product";
 import SpinningWheel from "@/app/components/spinningWheel/spinningWheel";
 import ProductsFilters from "./components/productsFilters/productsFilters";
 
@@ -13,11 +17,14 @@ function Page() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [filters, setFilters] = useState<ProductsFilterOptions>({ categories: [] });
+  const [filters, setFilters] = useState<ProductsFilterOptions>({
+    categories: [],
+    sorting: ProductsSorting.DontSort,
+  });
 
   const fetchProducts = (filters?: ProductsFilterOptions) => {
     if (!shopId || Array.isArray(shopId)) {
-      setError("shopId is invalid");
+      setError("shopId is invalid"); 
       return;
     }
     setError("");
@@ -52,6 +59,7 @@ function Page() {
             setFilters={setFilters}
             applyFilters={applyFilters}
           />
+          {loading && <SpinningWheel />}
           <div className={styles.productsList}>
             {products.map((product) => (
               <ProductCard product={product} key={product._id} />
@@ -59,7 +67,6 @@ function Page() {
           </div>
         </>
       )}
-      {loading && <SpinningWheel />}
     </main>
   );
 }

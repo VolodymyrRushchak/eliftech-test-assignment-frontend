@@ -87,6 +87,13 @@ input[type="checkbox"]:focus {
   outline: none;
 }
 
+select {
+  border-radius: 7px;
+  outline: none;
+  padding: 5px;
+  cursor: pointer;
+}
+
 .error {
   color: red;
   background-color: var(--background);

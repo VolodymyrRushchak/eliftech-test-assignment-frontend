@@ -8,7 +8,7 @@ import {
 import styles from "./productsFilters.module.css";
 import { useParams } from "next/navigation";
 import { getShopById } from "@/app/api/shopsApi";
-import { ProductsFilterOptions } from "@/app/types/product";
+import { ProductsFilterOptions, ProductsSorting } from "@/app/types/product";
 
 function ProductsFilters({
   filters,
@@ -42,6 +42,10 @@ function ProductsFilters({
       );
   };
 
+  const changeSortingOrder = (e: ChangeEvent<HTMLSelectElement>) => {
+    filters.sorting = e.target.value as ProductsSorting;
+  };
+
   if (!categories.length) return;
 
   return (
@@ -59,7 +63,19 @@ function ProductsFilters({
           </div>
         ))}
       </div>
-      <button onClick={applyFilters}>Apply</button>
+      <div className={styles.applyAndSort}>
+        <button onClick={applyFilters}>Apply</button>
+        <select onChange={changeSortingOrder}>
+          <option value={ProductsSorting.DontSort}>Don't sort</option>
+          <option value={ProductsSorting.ByPriceAsc}>
+            Sort by price (ascending)
+          </option>
+          <option value={ProductsSorting.ByPriceDesc}>
+            Sort by price (descending)
+          </option>
+          <option value={ProductsSorting.ByName}>Sort by name</option>
+        </select>
+      </div>
     </div>
   );
 }

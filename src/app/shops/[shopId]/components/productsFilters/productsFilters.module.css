@@ -18,3 +18,17 @@
     display: flex;
     align-items: center;
 }
+
+.category input {
+    cursor: pointer;
+}
+
+.category label {
+    cursor: pointer;
+}
+
+.applyAndSort {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
