@@ -1,7 +1,7 @@
 .mainContainer {
     background-color: var(--foreground);
     border-bottom: 1px solid black;
-    padding: 5px;
+    padding: 10px;
 }
 
 .filters {

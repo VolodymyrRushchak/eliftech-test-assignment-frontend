@@ -11,3 +11,12 @@
 .shop:hover {
   background-color: rgb(from var(--foreground) calc(r*0.8) calc(g*0.8) calc(b*0.8));
 }
+
+.shopRating {
+  position: absolute;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  margin-left: 4px;
+}

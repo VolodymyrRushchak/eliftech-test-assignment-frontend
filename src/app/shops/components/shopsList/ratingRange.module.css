@@ -1,0 +1,61 @@
+.rangeContainer {
+    position: relative;
+    margin: 12px 30px;
+    height: 4px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.selectedRange {
+    height: 100%;
+    position: absolute;
+    background-color: rgb(from var(--foreground) calc(r*0.8) calc(g*0.8) calc(b*0.8));
+    border-radius: 4px;
+}
+
+.ticks {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tick {
+    width: 1px;
+    height: 4px;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 1;
+}
+
+.rangeContainer input[type="range"] {
+    top: 2px;
+    position: absolute;
+    transform: translateY(-50%);
+    width: 100%;
+    appearance: none;
+    background-color: transparent;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.rangeContainer input[type="range"]::-webkit-slider-thumb {
+    pointer-events: auto;
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    background-color: var(--foreground); 
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.4);
+    cursor: pointer;
+}
+
+.rangeContainer input[type="range"].max::-webkit-slider-thumb {
+    height: 16px;
+    width: 16px;
+}
+
+.labels {
+    margin-top: 5px;
+    width: calc(100% + 15px);
+    transform: translateX(-5px);
+    display: flex;
+    justify-content: space-between;
+}

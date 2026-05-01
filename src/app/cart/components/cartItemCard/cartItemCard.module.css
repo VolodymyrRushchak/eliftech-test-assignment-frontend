@@ -41,3 +41,35 @@
     overflow-x: hidden;
     max-width: 100%;
 }
+
+.countInput {
+    display: flex;
+    align-items:stretch;
+    max-width: 100%;
+    padding-inline: 10px;
+
+    input {
+        width: 100%;
+        text-align: center;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-right-width: 0;
+        height: auto;
+    }
+    div {
+        display: flex;
+        flex-direction: column;
+    }
+    button {
+        padding-block: 0;
+        font-size: 0.6rem;
+    }
+    .upButton {
+        border-radius: 0;
+        border-top-right-radius: 5px;
+    }
+    .downButton {
+        border-radius: 0;
+        border-bottom-right-radius: 5px;
+    }
+}

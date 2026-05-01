@@ -52,7 +52,7 @@ function CustomerDetails({
           id="phone"
           placeholder="123-456-7890"
           required
-          pattern="[0-9]{3}-?[0-9]{3}-?[0-9]{4}"
+          pattern="\d{3}-?\d{3}-?\d{4}"
           title="Please enter a phone number in the format: 123-456-7890"
         />
       </div>

@@ -18,6 +18,16 @@ function CartItemCard({ cartItem }: { cartItem: CartItem }) {
     setCart([...cart]);
   };
 
+  const incrementCount = () => {
+    ++cartItem.count;
+    setCart([...cart]);
+  };
+
+  const decrementCount = () => {
+    cartItem.count = Math.max(1, cartItem.count - 1);
+    setCart([...cart]);
+  };
+
   return (
     <div className={styles.cartItem}>
       <img src={cartItem.product.picture} alt="Product's picture" />
@@ -30,13 +40,18 @@ function CartItemCard({ cartItem }: { cartItem: CartItem }) {
             Price: ${cartItem.product.price}
           </span>
         </div>
-        <input
-          value={cartItem.count}
-          onChange={(e) => changeCount(e, cartItem)}
-          style={{ width: "100%", textAlign: "center" }}
-          type="number"
-          min={1}
-        />
+        <div className={styles.countInput}>
+          <input
+            value={cartItem.count}
+            onChange={(e) => changeCount(e, cartItem)}
+            type="number"
+            min={1}
+          />
+          <div>
+            <button onClick={incrementCount} className={styles.upButton}>&#9650;</button>
+            <button onClick={decrementCount} className={styles.downButton}>&#9660;</button>
+          </div>
+        </div>
       </div>
       <span
         onClick={() => removeItem(cartItem)}

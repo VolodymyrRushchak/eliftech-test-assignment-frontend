@@ -20,7 +20,7 @@ function ProductCard({ product }: { product: Product }) {
       />
       <b style={{ paddingLeft: "10px" }}>{product.name}</b>
       <div className={styles.priceAndAddToCart}>
-        <span>${product.price}</span>
+        <span className={styles.productPrice}>${product.price}</span>
         {alreadyInCart ? (
           <button>Already in the cart ✅</button>
         ) : (
