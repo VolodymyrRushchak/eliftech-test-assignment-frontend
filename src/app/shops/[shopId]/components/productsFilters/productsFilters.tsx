@@ -1,26 +1,25 @@
-import {
-  ChangeEvent,
-  Dispatch,
-  SetStateAction,
-  useEffect,
-  useState,
-} from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 import styles from "./productsFilters.module.css";
 import { useParams } from "next/navigation";
-import { getShopById } from "@/app/api/shopsApi";
-import { ProductsFilterOptions, ProductsSorting } from "@/app/types/product";
+import {
+  getShopById,
+  ProductsFilterOptions,
+  ProductsSorting,
+} from "@/app/api/shopsApi";
 
 function ProductsFilters({
-  filters,
-  setFilters,
   applyFilters,
+  loading,
 }: {
-  filters: ProductsFilterOptions;
-  setFilters: Dispatch<SetStateAction<ProductsFilterOptions>>;
-  applyFilters: () => void;
+  applyFilters: (newFilters: ProductsFilterOptions) => void;
+  loading: boolean;
 }) {
   const { shopId } = useParams();
   const [categories, setCategories] = useState<string[]>([]);
+  const [filters, setFilters] = useState<ProductsFilterOptions>({
+    categories: [],
+    sorting: ProductsSorting.DontSort,
+  });
 
   useEffect(() => {
     setCategories([]);
@@ -64,7 +63,9 @@ function ProductsFilters({
         ))}
       </div>
       <div className={styles.applyAndSort}>
-        <button onClick={applyFilters}>Apply</button>
+        <button disabled={loading} onClick={() => applyFilters(filters)}>
+          Apply
+        </button>
         <select onChange={changeSortingOrder}>
           <option value={ProductsSorting.DontSort}>Don't sort</option>
           <option value={ProductsSorting.ByPriceAsc}>

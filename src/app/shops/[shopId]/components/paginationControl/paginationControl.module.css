@@ -1,0 +1,27 @@
+.pageControls {
+    background-color: var(--foreground);
+    margin-top: 7px;
+    align-self: center;
+    position: sticky;
+    top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 170px;
+    padding: 5px 13px;
+    border-radius: 8px;
+    border: 1px solid black;
+    box-shadow: 0 0 3px 1px rgba(0,0,0,0.2);
+}
+
+.arrow {
+    font-size: 1.1rem;
+    user-select: none;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.disabled {
+    cursor:default;
+    opacity: 0.5;
+}

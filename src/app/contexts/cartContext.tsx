@@ -1,10 +1,8 @@
 "use client";
 import {
-  createContext,
-  Dispatch,
-  SetStateAction,
-  useContext,
-  useState,
+  createContext, useContext,
+  useEffect,
+  useState
 } from "react";
 import { Product } from "../types/product";
 
@@ -15,7 +13,7 @@ export interface CartItem {
 
 export const cartContext = createContext<null | {
   cart: CartItem[];
-  setCart: Dispatch<SetStateAction<CartItem[]>>;
+  setCart: (newCart: CartItem[]) => void;
 }>(null);
 
 export const useCartContext = () => {
@@ -30,8 +28,21 @@ export default function CartProvider({
   children: React.ReactNode;
 }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const cartKey = process.env.NEXT_PUBLIC_CART_SESSION_STORAGE_KEY ?? "";
+
+  useEffect(() => {
+    const cartData = sessionStorage.getItem(cartKey);
+    if (!cartData) return;
+    setCart(JSON.parse(cartData));
+  }, []);
+
+  const saveCartToSessionStorage = (newCart: CartItem[]) => {
+    sessionStorage.setItem(cartKey, JSON.stringify(newCart));
+    setCart(newCart);
+  };
+
   return (
-    <cartContext.Provider value={{ cart, setCart }}>
+    <cartContext.Provider value={{ cart, setCart: saveCartToSessionStorage }}>
       {children}
     </cartContext.Provider>
   );
