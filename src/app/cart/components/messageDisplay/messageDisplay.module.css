@@ -10,4 +10,9 @@
     border-radius: 12px;
     width: clamp(200px, 400px, 100%);
     box-shadow: 0 0 3px 1px rgb(0,0,0,0.2);
+
+    p {
+        white-space: pre-line;
+        text-align: center;
+    }
 }

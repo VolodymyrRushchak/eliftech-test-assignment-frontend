@@ -1,0 +1,91 @@
+.ordersList {
+    background-color: var(--foreground);
+    box-shadow: 0 0 3px 2px rgba(0,0,0,0.2);
+    align-self: center;
+    margin: 0 1rem 1rem 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+    width: calc(100% - 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.order {
+    padding: 0.5rem;
+    border: 1px solid rgba(0,0,0,0.5);
+    border-radius: 10px;
+    box-shadow: 0 0 3px 2px rgba(0,0,0,0.1);
+    width: 100%;
+    background-color: rgba(0,0,0,0.1);
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 17px;
+}
+
+.product {
+    background-color: var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px;
+    border: 1px solid rgba(0,0,0,0.5);
+    border-radius: 5px;
+
+    img {
+        width: 60px;
+        aspect-ratio: 1 / 1;
+        object-fit:cover;
+        border-radius: 5px;
+    }
+
+    div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    span.productCount {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        padding-left: 3px;
+        border-left: 1px solid var(--foreground);
+        color: var(--text-secondary);
+        white-space: nowrap;
+    }
+}
+
+.date {
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+
+    div {   
+        width: 100%;
+        height: 1px;
+        background-color: var(--secondary);
+        margin: 0 10px;
+    }
+}
+
+.orderBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px solid black
+}
+
+@media (max-width: 375px) {
+    .ordersList {
+        width: calc(100% - 2px);
+        margin: 0 0.5rem;
+        padding: 8px 4px;
+        border-radius: 8px;
+    }
+}

@@ -25,6 +25,7 @@ function Page() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [orderId, setOrderId] = useState<null | string>(null);
 
   const handleDetailsChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -50,6 +51,7 @@ function Page() {
         if (!res.ok) throw new Error(res.error);
         setCart([]);
         setSuccess(true);
+        setOrderId(res.data._id);
       })
       .catch((err) => setError(err.message))
       .finally(() => setSubmitting(false));
@@ -65,7 +67,7 @@ function Page() {
   if (success)
     return (
       <MessageDisplay
-        message="Your order is placed 🎉"
+        message={`Your order is placed 🎉\nOrder ID:\n${orderId}`}
         buttonTitle="Continue shopping?"
       />
     );

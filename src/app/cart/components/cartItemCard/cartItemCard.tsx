@@ -33,7 +33,7 @@ function CartItemCard({ cartItem }: { cartItem: CartItem }) {
       <img src={cartItem.product.picture} alt="Product's picture" />
       <div className={styles.cartItemDetails}>
         <div className={styles.cartItemNameAndPrice}>
-          <span>
+          <span style={{textAlign:"center", paddingRight:"14px"}}>
             <b>{cartItem.product.name}</b>
           </span>
           <span style={{ fontSize: "0.9rem" }}>

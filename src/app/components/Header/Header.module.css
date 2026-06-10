@@ -19,7 +19,8 @@
     display: flex;
     align-items: center;
     position: absolute;
-    right: 20px;
+    right: 40px;
+    transform: translateX(-100%);
     cursor: pointer;
 }
 
@@ -32,4 +33,27 @@
     border-radius: 50%;
     background-color: var(--secondary);
     transform: translateX(40%);
+}
+
+.historyLink {
+    position: absolute;
+    right: 20px;
+    display: flex;
+    align-items: center;
+
+    img {
+        width: 28px;
+        height: 28px;
+    }
+    
+}
+
+@media (max-width: 375px) {
+    .historyLink {
+        right: 10px;
+    }
+
+    .cartButton {
+        right: 20px;
+    }
 }

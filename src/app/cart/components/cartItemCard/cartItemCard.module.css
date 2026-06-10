@@ -39,6 +39,7 @@
     flex-direction: column;
     align-items: center;
     overflow-x: hidden;
+    white-space: wrap;
     max-width: 100%;
 }
 
@@ -71,5 +72,16 @@
     .downButton {
         border-radius: 0;
         border-bottom-right-radius: 5px;
+    }
+}
+
+@media (max-width: 360px) {
+    .cartItem {
+        gap: 3px;
+        margin-right: 0;
+    }
+    .cartItem img {
+        width: 40%;
+        aspect-ratio: 1;
     }
 }

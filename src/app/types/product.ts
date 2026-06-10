@@ -2,8 +2,8 @@ export interface Product {
   _id: string;
   name: string;
   price: number;
-  shop: string;
-  category: string;
+  shop?: string;
+  category?: string;
   picture?: string;
 }
 

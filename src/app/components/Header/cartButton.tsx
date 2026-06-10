@@ -10,7 +10,7 @@ function CartButton() {
 
   return (
     <div className={styles.cartButton}>
-      <Link style={{ height: "28px" }} href="/cart">
+      <Link title="Shopping cart" style={{ height: "28px" }} href="/cart">
         <img className={styles.cartIcon} src="/cart-icon.png" alt="My Cart" />
         <span className={styles.cartItemsCount}>{cart.length}</span>
       </Link>

@@ -1,0 +1,33 @@
+.orderDetails {
+    background-color: var(--foreground);
+    box-shadow: 0 0 3px 2px rgba(0,0,0,0.2);
+    align-self: center;
+    margin: 1rem;
+    padding: 1rem;
+    border-radius: 20px;
+    width: calc(100% - 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    label {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 375px) {
+    .orderDetails {
+        width: calc(100% - 2px);
+        margin: 0.5rem;
+        padding: 8px 4px;
+        border-radius: 8px;
+    }
+}

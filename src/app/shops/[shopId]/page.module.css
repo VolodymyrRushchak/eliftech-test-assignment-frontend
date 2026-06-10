@@ -18,3 +18,9 @@
         gap: 10px;
     }
 }
+
+@media (max-width: 355px) {
+    .productsList {
+        padding: 8px;
+    }
+}
