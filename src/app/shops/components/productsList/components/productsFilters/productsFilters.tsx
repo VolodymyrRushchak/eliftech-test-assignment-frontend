@@ -1,11 +1,11 @@
 import { ChangeEvent, useEffect, useState } from "react";
 import styles from "./productsFilters.module.css";
-import { useParams } from "next/navigation";
 import {
   getShopById,
   ProductsFilterOptions,
   ProductsSorting,
 } from "@/app/api/shopsApi";
+import { getCurrentShopId } from "../../../../util";
 
 function ProductsFilters({
   applyFilters,
@@ -14,7 +14,7 @@ function ProductsFilters({
   applyFilters: (newFilters: ProductsFilterOptions) => void;
   loading: boolean;
 }) {
-  const { shopId } = useParams();
+  const shopId = getCurrentShopId();
   const [categories, setCategories] = useState<string[]>([]);
   const [filters, setFilters] = useState<ProductsFilterOptions>({
     categories: [],

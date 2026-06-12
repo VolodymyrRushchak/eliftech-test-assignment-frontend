@@ -1,4 +1,3 @@
-import { Dispatch, SetStateAction } from "react";
 import styles from "./paginationControl.module.css";
 import { Pagination } from "@/app/api/shopsApi";
 

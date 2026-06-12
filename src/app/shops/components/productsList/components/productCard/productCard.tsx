@@ -1,7 +1,6 @@
 import { Product } from "@/app/types/product";
 import styles from "./productCard.module.css";
 import { useCartContext } from "@/app/contexts/cartContext";
-import { useState } from "react";
 
 function ProductCard({ product }: { product: Product }) {
   const { cart, setCart } = useCartContext();

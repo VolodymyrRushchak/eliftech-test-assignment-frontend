@@ -2,13 +2,29 @@
 import { useEffect, useState } from "react";
 import styles from "./productsList.module.css";
 import { Product } from "@/app/types/product";
-import { getShopProducts, getShopProductsCount, ProductsFilterOptions, ProductsSorting } from "@/app/api/shopsApi";
-import ProductsFilters from "../productsFilters/productsFilters";
-import PaginationControl from "../paginationControl/paginationControl";
+import {
+  getShopProducts,
+  getShopProductsCount,
+  ProductsFilterOptions,
+  ProductsSorting,
+} from "@/app/api/shopsApi";
+import ProductsFilters from "./components/productsFilters/productsFilters";
+import PaginationControl from "./components/paginationControl/paginationControl";
 import SpinningWheel from "@/app/components/spinningWheel/spinningWheel";
-import ProductCard from "../productCard/productCard";
+import ProductCard from "./components/productCard/productCard";
+import { getCurrentShopId } from "../../util";
 
-function ProductsList({ shopId }: { shopId: string }) {
+function ProductsList() {
+  const shopId = getCurrentShopId();
+  if (!shopId)
+    return (
+      <div style={{ display: "flex", justifyContent: "center" }}>
+        <div className={styles.selectShopMessage}>
+          <p>What shop would you like to order from?</p>
+          <p style={{ textAlign: "center" }}>👀</p>
+        </div>
+      </div>
+    );
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -86,10 +102,7 @@ function ProductsList({ shopId }: { shopId: string }) {
         <span className="error">{error}</span>
       ) : (
         <>
-          <ProductsFilters
-            applyFilters={applyFilters}
-            loading={loading}
-          />
+          <ProductsFilters applyFilters={applyFilters} loading={loading} />
           <PaginationControl
             productsPerPage={productsPerPage}
             totalProductsCount={totalProductsCount}

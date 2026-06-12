@@ -1,9 +1,8 @@
 "use client";
-
 import { Shop } from "@/app/types/shop";
 import Link from "next/link";
 import styles from "./shopButton.module.css";
-import { useParams } from "next/navigation";
+import { getCurrentShopId } from "../../util";
 
 function ShopButton({
   shop,
@@ -12,7 +11,7 @@ function ShopButton({
   shop: Shop;
   hideShops: () => void;
 }) {
-  const { shopId } = useParams();
+  const shopId = getCurrentShopId();
   const highlightIfSelected =
     shopId === shop._id ? { backgroundColor: "var(--button-primary)" } : {};
 

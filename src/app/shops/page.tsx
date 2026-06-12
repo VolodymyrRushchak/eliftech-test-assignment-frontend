@@ -1,14 +1,14 @@
-import styles from "./shops.module.css";
+import ProductsList from "./components/productsList/productsList";
+import ShopsList from "./components/shopsList/shopsList";
+import styles from "./page.module.css";
 
-function Page() {
+export default async function ShopsLayout() {
   return (
-    <div style={{display: 'flex', justifyContent: 'center'}}>
-      <div className={styles.selectShopMessage}>
-        <p>What shop would you like to order from?</p>
-        <p style={{textAlign: 'center'}}>👀</p>
+    <div className={styles.page}>
+      <ShopsList />
+      <div className={styles.products}>
+        <ProductsList />
       </div>
     </div>
   );
 }
-
-export default Page;
