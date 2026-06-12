@@ -1,5 +1,5 @@
 {
-  "name": "eliftech-test-assignment-frontend",
+  "name": "delivery-app",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -17,7 +17,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
+    "eslint": "^9.39.4",
     "eslint-config-next": "16.2.2",
     "typescript": "^5"
   }
